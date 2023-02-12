@@ -1,0 +1,34 @@
+[
+ {
+   "repository": "android_vendor_xiaomi_mocha",
+   "target_path": "vendor/xiaomi/mocha"
+ },
+ {
+   "repository": "android_device_xiaomi_mocha",
+   "target_path": "device/xiaomi/mocha"
+ },
+ {
+   "repository": "android_kernel_xiaomi_mocha",
+   "target_path": "kernel/xiaomi/mocha"
+ },
+ {
+   "repository": "android_hardware_nvidia_interfaces",
+   "target_path": "hardware/nvidia/interfaces"
+ },
+ {
+   "repository": "android_hardware_nvidia_light",
+   "target_path": "hardware/nvidia/light"
+ },
+ {
+   "repository": "android_hardware_nvidia_memtrack",
+   "target_path": "hardware/nvidia/memtrack"
+ },
+ {
+   "repository": "android_hardware_nvidia_power",
+   "target_path": "hardware/nvidia/power"
+ },
+ {
+   "repository": "android_hardware_nvidia_thermal",
+   "target_path": "hardware/nvidia/thermal"
+ }
+]
