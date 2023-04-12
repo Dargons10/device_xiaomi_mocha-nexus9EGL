@@ -23,6 +23,11 @@ $(call inherit-product-if-exists, vendor/xiaomi/mocha/consolemode-blobs.mk)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/ld.config.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/swcodec/ld.config.txt
 
+# Shim Libraries
+PRODUCT_PACKAGES += \
+    libshim_atomic \
+    liblog.so
+
 # Audio
  USE_XML_AUDIO_POLICY_CONF := 1
 
@@ -30,8 +35,7 @@ PRODUCT_COPY_FILES += \
 	android.hardware.audio@2.0\
 	android.hardware.audio@2.0-impl \
 	android.hardware.audio.effect@20-impl \
-	libmocha_audio.so\
-	
+	libmocha_audio.so
 
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/a2dp_in_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_in_audio_policy_configuration.xml \
@@ -47,7 +51,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/configs/nvaudio_conf.xml:$(TARGET_COPY_OUT_VENDOR)/etc/nvaudio_conf.xml \
     $(LOCAL_PATH)/audio/configs/primary_module_deviceports.xml:$(TARGET_COPY_OUT_VENDOR)/etc/primary_module_deviceports.xml \
     $(LOCAL_PATH)/audio/configs/primary_module_mixports.xml:$(TARGET_COPY_OUT_VENDOR)/etc/primary_module_mixports.xml
-
 
 # Bluetooth
 PRODUCT_COPY_FILES += \
@@ -126,6 +129,20 @@ android.hardware.renderscript@1.0-impl \
  libshim_zw \
  libnvomxadaptor_shim \
  libshim_atomic     
+
+# Graphics
+ifeq ($(TARGET_TEGRA_GPU),drm)
+PRODUCT_PACKAGES += \
+    hwcomposer.drm \
+    gralloc.gbm \
+    libGLES_mesa
+else ifeq ($(TARGET_TEGRA_GPU),swiftshader)
+PRODUCT_PACKAGES += \
+    libEGL_swiftshader \
+    libGLESv1_CM_swiftshader \
+    libGLESv2_swiftshader \
+    libyuv
+endif
 
 #GO
 $(call inherit-product, device/xiaomi/mocha/go_mocha.mk)
