@@ -176,7 +176,7 @@ PRODUCT_PACKAGES += \
 
 # Light
 PRODUCT_PACKAGES += \
-    android.hardware.light@2.0-service.mocha\
+    android.hardware.light@2.0-service.mocha
     
 # Media config
 PRODUCT_PACKAGES += \
@@ -283,7 +283,9 @@ $(LOCAL_PATH)/initfiles/init.renderer.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.rend
     
 # Sensors
 PRODUCT_PACKAGES += \
-sensors.tegra
+	android.hardware.sensors@1.0-impl \
+	android.hardware.sensors@1.0-service \
+	sensors.tegra
 	
 # System properties
 -include $(LOCAL_PATH)/system_prop.mk
