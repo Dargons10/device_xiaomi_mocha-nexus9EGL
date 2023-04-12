@@ -24,6 +24,9 @@ BOARD_USES_ALSA_AUDIO := true
 BOARD_USES_TINYHAL_AUDIO := false
 TARGET_LD_SHIM_LIBS := /system/vendor/lib/hw/audio.primary.vendor.tegra.so|libmocha_audio.so
 
+# Audio
+USE_XML_AUDIO_POLICY_CONF := 1
+TARGET_EXCLUDES_AUDIOFX := true
 
 # Architecture
 TARGET_CPU_ABI := armeabi-v7a
@@ -61,14 +64,12 @@ TARGET_BOOTANIMATION_HALF_RES := true
 # dexpre-opt
 ifeq ($(HOST_OS),linux)
   ifneq ($(TARGET_BUILD_VARIANT),eng)
-    ifeq ($(WITH_DEXPREOPT),)
-      WITH_DEXPREOPT := true
-      WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := true
+      WITH_DEXPREOPT ?= true
       WITH_DEXPREOPT_DEBUG_INFO := false
       USE_DEX2OAT_DEBUG := false
-    endif
   endif
 endif
+WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := true
 
 # FM
 BOARD_HAVE_BCM_FM := false
@@ -83,6 +84,16 @@ TARGET_USES_MKE2FS := true
 # Graphics
 USE_OPENGL_RENDERER := true
 BOARD_DISABLE_TRIPLE_BUFFERED_DISPLAY_SURFACES := true
+
+# Graphics
+ifeq ($(TARGET_TEGRA_GPU),drm)
+BOARD_GPU_DRIVERS         ?= nouveau
+BOARD_USES_DRM_HWCOMPOSER := true
+DEVICE_MANIFEST_FILE      += device/xiaomi/mocha/manifests/drm.xml
+TARGET_USES_HWC2          := true
+else ifeq ($(TARGET_TEGRA_GPU),swiftshader)
+TARGET_USES_HWC2          := true
+endif
 
 # Gralloc
 TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS := 0x02000000
@@ -159,7 +170,21 @@ BOARD_SEPOLICY_DIRS += $(LOCAL_PATH)/sepolicy/mocha \
                       
 # SHIMS
 TARGET_LD_SHIM_LIBS := \
-    /system/vendor/lib/libnvomxadaptor.so|libnvomxadaptor_shim.so 
+    /system/vendor/lib/libnvomxadaptor.so|libnvomxadaptor_shim.so \
+    /system/vendor/lib/hw/gralloc.tegra.so|/system/lib/liblog.so \
+    /system/vendor/lib/egl/libEGL_tegra.so|/system/lib/liblog.so \
+    /system/vendor/lib/hw/hwcomposer.tegra.so|/system/lib/liblog.so \
+    /system/vendor/lib/libnvcamlog.so|/system/lib/liblog.so \
+    /system/vendor/lib/libnvmm_camera_v3.so|/system/lib/liblog.so \
+    /system/vendor/lib/libnvcamerahdr_v3.so|/system/lib/liblog.so \
+    /system/vendor/lib/hw/camera.tegra.so|/system/lib/liblog.so \
+    /system/vendor/lib/libglcore.so|/system/lib/liblog.so \
+    /system/vendor/lib/libnvgr.so|/system/lib/liblog.so \
+    /system/vendor/lib/libnvmm_utils.so|/system/lib/liblog.so \
+    /system/vendor/lib/libnvomxadaptor.so|/system/lib/liblog.so \
+    /system/vendor/lib/libnvomx.so|/system/lib/liblog.so \
+    /system/vendor/lib/libmplmpu.so|/system/lib/liblog.so \
+    /system/vendor/lib/libnvgr.so|libshim_atomic.so 
 
 # ThermalHAL
 TARGET_THERMALHAL_VARIANT := tegra
@@ -176,7 +201,7 @@ WIFI_DRIVER_FW_PATH_AP           := "/vendor/firmware/fw_bcmdhd_apsta.bin"
 WIFI_DRIVER_FW_PATH_PARAM        := "/sys/module/bcmdhd/parameters/firmware_path"
 #WIFI_DRIVER_MODULE_ARG           := "iface_name=wlan0"
 #WIFI_DRIVER_MODULE_NAME          := "bcmdhd"
-
+WIFI_HIDL_FEATURE_DISABLE_AP_MAC_RANDOMIZATION := true
 # workaround for devices that uses old GPU blobs
 BOARD_EGL_WORKAROUND_BUG_10194508 := true
                        
