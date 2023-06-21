@@ -11,12 +11,21 @@ ALL_DEFAULT_INSTALLED_MODULES += $(PROTOBUF_SYMLINK)
 
 
 ## libshim_atomic
+#include $(CLEAR_VARS)
+#LOCAL_SRC_FILES := atomic.cpp
+#LOCAL_MODULE := libshim_atomic
+#LOCAL_MODULE_CLASS := SHARED_LIBRARIES
+#LOCAL_CFLAGS := -O3 -Wno-unused-variable -Wno-unused-parameter
+#LOCAL_PROPRIETARY_MODULE := true
+#include $(BUILD_SHARED_LIBRARY)
+#
 include $(CLEAR_VARS)
 LOCAL_SRC_FILES := atomic.cpp
+LOCAL_SHARED_LIBRARIES := liblog
+LOCAL_MULTILIB := 32
 LOCAL_MODULE := libshim_atomic
-LOCAL_MODULE_CLASS := SHARED_LIBRARIES
-LOCAL_CFLAGS := -O3 -Wno-unused-variable -Wno-unused-parameter
-LOCAL_PROPRIETARY_MODULE := true
+LOCAL_MODULE_TAGS := optional
+LOCAL_VENDOR_MODULE := true
 include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)

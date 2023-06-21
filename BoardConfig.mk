@@ -81,9 +81,41 @@ TARGET_EXFAT_DRIVER := sdfat
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USES_MKE2FS := true
 
+# nvgpu shims
+TARGET_LD_SHIM_LIBS += \
+  /system/vendor/lib/libglcore.so|/system/lib/libutilscallstack.so
+
+# liblog shims
+TARGET_LD_SHIM_LIBS += \
+  /system/vendor/lib/libnvcamlog.so|/system/lib/liblog.so \
+  /system/vendor/lib/libnvmm_camera_v3.so|/system/lib/liblog.so \
+  /system/vendor/lib/libnvcamerahdr_v3.so|/system/lib/liblog.so \
+  /system/vendor/lib/hw/camera.tegra.so|/system/lib/liblog.so \
+  /system/vendor/lib/egl/libEGL_tegra.so|/system/lib/liblog.so \
+  /system/vendor/lib/libglcore.so|/system/lib/liblog.so \
+  /system/vendor/lib/libnvgr.so|/system/lib/liblog.so \
+  /system/vendor/lib/libnvmm_utils.so|/system/lib/liblog.so \
+  /system/vendor/lib/libnvomxadaptor.so|/system/lib/liblog.so \
+  /system/vendor/lib/libnvomx.so|/system/lib/liblog.so \
+  /system/vendor/lib/libmplmpu.so|/system/lib/liblog.so
+
+# SHIMS
+TARGET_LD_SHIM_LIBS := \
+    /system/vendor/lib/hw/gralloc.tegra.so|libshim_atomic.so \
+    /system/vendor/lib/hw/libshim_atomic.so|/system/vendor/lib/libnvgr.so
+
 # Graphics
 USE_OPENGL_RENDERER := true
 BOARD_DISABLE_TRIPLE_BUFFERED_DISPLAY_SURFACES := true
+#NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+ifeq ($(TARGET_TEGRA_GPU),drm)
+TARGET_USES_HWC2 := true
+BOARD_USES_DRM_HWCOMPOSER := true
+BOARD_GPU_DRIVERS := nouveau
+DEVICE_MANIFEST_FILE += device/xiaomi/mocha/manifest.xml
+else ifeq ($(TARGET_TEGRA_GPU),tegra)
+TARGET_USES_HWC2 := true
+endif
 
 # Graphics
 ifeq ($(TARGET_TEGRA_GPU),drm)
