@@ -24,6 +24,9 @@ LOCAL_INIT_RC                := init_tegra.rc
 LOCAL_SHARED_LIBRARIES       := \
     libcutils \
     liblog
-LOCAL_WHOLE_STATIC_LIBRARIES := $(lastword $(subst :, ,$(TARGET_INIT_VENDOR_LIB)))_vendor
-LOCAL_VENDOR_MODULE          := true
+
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_CLASS := SHARED_LIBRARIES
+#LOCAL_WHOLE_STATIC_LIBRARIES := $(lastword $(subst :, ,$(TARGET_INIT_VENDOR_LIB)))_vendor
+#LOCAL_VENDOR_MODULE          := true
 include $(BUILD_EXECUTABLE)
