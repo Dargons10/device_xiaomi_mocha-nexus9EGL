@@ -14,6 +14,9 @@
 # limitations under the License.
 #
 
+
+LOCAL_PATH := device/xiaomi/mocha 
+
 $(call inherit-product-if-exists, vendor/xiaomi/mocha/mocha-vendor.mk)
 $(call inherit-product-if-exists, vendor/xiaomi/mocha/consolemode-blobs.mk)
 
@@ -118,7 +121,7 @@ android.hardware.renderscript@1.0-impl \
  libshim_atomic     
 
 #GO
-$(call inherit-product, device/xiaomi/mocha/go_mocha.mk)
+$(call inherit-product, $(LOCAL_PATH)/go_mocha.mk)
 
 # Health HAL
 PRODUCT_PACKAGES += \
@@ -184,7 +187,7 @@ PRODUCT_COPY_FILES += \
     
 # Overlay
 DEVICE_PACKAGE_OVERLAYS += \
-    device/xiaomi/mocha/overlay
+    $(LOCAL_PATH)/overlay
         
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -279,8 +282,8 @@ PRODUCT_PACKAGES += \
 
 # Vendor seccomp policy files for media components:
 PRODUCT_COPY_FILES += \
-    device/xiaomi/mocha/seccomp/mediacodec.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
-    device/xiaomi/mocha/seccomp/mediaextractor.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
+    $(LOCAL_PATH)/seccomp/mediacodec.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
+    $(LOCAL_PATH)/seccomp/mediaextractor.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
     
 # Wifi
 PRODUCT_COPY_FILES += \
