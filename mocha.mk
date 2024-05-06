@@ -48,7 +48,8 @@ PRODUCT_PACKAGES += \
 
 # Bluetooth
 PRODUCT_COPY_FILES += \
-    device/xiaomi/mocha/bluetooth/bt_vendor.conf:system/etc/bluetooth/bt_vendor.conf
+    device/xiaomi/mocha/bluetooth/bt_vendor.conf:system/etc/bluetooth/bt_vendor.conf \
+    device/xiaomi/mocha/initfiles/init.btloader.sh:system/bin/init.btloader.sh
 
 PRODUCT_PACKAGES += \
     libbt-vendor \
