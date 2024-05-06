@@ -81,11 +81,6 @@ PRODUCT_PACKAGES += \
     android.hardware.configstore@1.1-impl \
     android.hardware.configstore@1.1-service
 
-# Custom tiles
-PRODUCT_PACKAGES += \
-    ChargerTile \
-    PerformanceTile
-
 # DRM HAL
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.0-impl \
