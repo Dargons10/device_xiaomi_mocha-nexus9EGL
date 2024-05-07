@@ -80,6 +80,10 @@ TARGET_SPECIFIC_HEADER_PATH := $(LOCAL_PATH)/include
 # Include an expanded selection of fonts
 EXTENDED_FONT_FOOTPRINT := true
 
+# Vendor Init
+TARGET_INIT_VENDOR_LIB      := libinit_mocha
+TARGET_LIBINIT_DEFINES_FILE := $(LOCAL_PATH)/libmocha/init_mocha.cpp
+
 # Kernel
 BOARD_KERNEL_CMDLINE := vpr_resize androidboot.selinux=permissive
 BOARD_KERNEL_BASE := 0x10000000
