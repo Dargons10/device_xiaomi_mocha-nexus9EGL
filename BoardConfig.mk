@@ -19,6 +19,8 @@
 LOCAL_PATH := device/xiaomi/mocha
 
 # Audio
+USE_XML_AUDIO_POLICY_CONF := 1
+USE_CUSTOM_AUDIO_POLICY  := 1
 BOARD_USES_GENERIC_AUDIO := false
 BOARD_USES_ALSA_AUDIO := true
 BOARD_USES_TINYHAL_AUDIO := true
@@ -58,6 +60,9 @@ TARGET_LD_SHIM_LIBS += /system/vendor/lib/hw/camera.tegra.so|/system/vendor/lib/
 # Disable dex pre-opt
 WITH_DEXPREOPT := false
 
+# Exclude AudioFX
+TARGET_EXCLUDES_AUDIOFX := true
+
 # FM
 BOARD_HAVE_BCM_FM := false
 
@@ -69,6 +74,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USES_MKE2FS := true
 
 # Graphics
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 2
 BOARD_DISABLE_TRIPLE_BUFFERED_DISPLAY_SURFACES := true
 TARGET_DISABLE_POSTRENDER_CLEANUP := true
 SF_VSYNC_EVENT_PHASE_OFFSET_NS := 5000000
@@ -152,6 +158,9 @@ TARGET_LD_SHIM_LIBS := \
 
 # ThermalHAL
 TARGET_THERMALHAL_VARIANT := tegra
+
+#WEBGL in WebKit
+ENABLE_WEBGL := true
 
 # Wifi related defines
 BOARD_WPA_SUPPLICANT_DRIVER      := NL80211
